@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vértice Abogados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151a23;
+    --paper:#f6f4ee;
+    --paper-dim:#eeebe1;
+    --navy:#1c2a3f;
+    --brass:#a3813f;
+    --brass-soft:#cdb27a;
+    --slate:#5c6773;
+    --line: rgba(21,26,35,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--brass-soft); color:var(--ink);}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,238,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0;
+  }
+  .logo{
+    font-family:'Newsreader', serif;
+    font-size:20px;
+    font-weight:600;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .logo .mark{ color:var(--brass); font-style:italic; }
+  .nav-links{
+    display:flex; gap:36px;
+    font-size:14px;
+    color:var(--navy);
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--brass);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-cta{
+    font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.04em;
+    border:1px solid var(--ink);
+    padding:9px 18px;
+    border-radius:2px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:120px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.05;
+    max-width:640px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--brass);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:440px;
+    color:var(--slate);
+    font-size:17px;
+  }
+  .hero-actions{
+    margin-top:38px;
+    display:flex; gap:16px; align-items:center;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--paper);
+    padding:14px 26px;
+    font-size:14px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.03em;
+    border-radius:2px;
+    transition:transform .25s ease, background .25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ background:var(--brass); transform:translateY(-2px); }
+  .btn-ghost{
+    font-size:14px;
+    color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+
+  .hero-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--slate);
+    border-left:1px solid var(--line);
+    padding-left:28px;
+  }
+  .hero-index .num{ color:var(--brass); }
+  .hero-index p{ margin-top:10px; line-height:1.7; }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    background:var(--paper-dim);
+  }
+  .strip .wrap{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    color:var(--slate);
+    text-transform:uppercase;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:110px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:64px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);
+    max-width:560px;
+  }
+  .section-head p{
+    color:var(--slate);
+    max-width:320px;
+    font-size:15px;
+  }
+
+  /* ---------- PRACTICE AREAS (signature: código de artículos) ---------- */
+  .articles{
+    counter-reset: articulo;
+  }
+  .article{
+    counter-increment: articulo;
+    display:grid;
+    grid-template-columns:140px 1fr 1fr;
+    gap:32px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .article:last-child{ border-bottom:1px solid var(--line); }
+  .article-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--brass);
+    padding-top:4px;
+  }
+  .article-num::before{
+    content: "ART. " counter(articulo, decimal-leading-zero);
+  }
+  .article h3{
+    font-size:24px;
+    font-weight:500;
+  }
+  .article p{
+    color:var(--slate);
+    font-size:15px;
+    max-width:420px;
+  }
+  .article:hover{
+    background:var(--paper-dim);
+  }
+  .article{ transition:background .3s ease; margin:0 -20px; padding-left:20px; padding-right:20px; }
+
+  /* ---------- METHOD / PROCESS ---------- */
+  .method{ background:var(--navy); color:var(--paper); }
+  .method .section-head{ border-color:rgba(246,244,238,0.16); }
+  .method .section-head p{ color:rgba(246,244,238,0.6); }
+  .method-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(246,244,238,0.16);
+  }
+  .method-step{
+    background:var(--navy);
+    padding:36px 28px;
+  }
+  .method-step .eyebrow{ color:var(--brass-soft); }
+  .method-step h3{
+    font-size:19px;
+    margin-top:14px;
+    font-weight:500;
+    color:var(--paper);
+  }
+  .method-step p{
+    margin-top:12px;
+    font-size:14px;
+    color:rgba(246,244,238,0.62);
+  }
+
+  /* ---------- TEAM ---------- */
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .team-card{
+    background:var(--paper);
+    padding:34px 30px 30px;
+  }
+  .avatar{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--brass-soft), var(--brass));
+    margin-bottom:22px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--paper);
+  }
+  .team-card h3{ font-size:19px; font-weight:500; }
+  .team-card .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--brass);
+    margin-top:6px;
+    letter-spacing:0.03em;
+  }
+  .team-card p{ margin-top:14px; font-size:14px; color:var(--slate); }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat{
+    padding:44px 30px;
+    border-left:1px solid var(--line);
+  }
+  .stat:first-child{ border-left:none; }
+  .stat .n{
+    font-family:'Newsreader', serif;
+    font-size:44px;
+    color:var(--navy);
+  }
+  .stat .n em{ color:var(--brass); font-style:normal; }
+  .stat .l{
+    margin-top:8px;
+    font-size:13px;
+    color:var(--slate);
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center;
+    padding:130px 0;
+  }
+  .cta .eyebrow{ display:block; margin-bottom:20px; }
+  .cta h2{
+    font-size:clamp(32px,5vw,54px);
+    max-width:760px;
+    margin:0 auto;
+    line-height:1.12;
+  }
+  .cta h2 em{ font-style:italic; color:var(--brass); }
+  .cta-actions{
+    margin-top:40px;
+    display:flex; gap:18px; justify-content:center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 40px;
+    font-size:13px;
+    color:var(--slate);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:32px;
+  }
+  footer h4{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  footer ul{ list-style:none; }
+  footer li{ margin-bottom:10px; }
+  footer li a:hover{ color:var(--brass); }
+  .footer-bottom{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-index{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:24px; }
+    .method-grid{ grid-template-columns:1fr 1fr; }
+    .team-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr 1fr; }
+    .stat{ border-left:none; border-top:1px solid var(--line); }
+    .stat:nth-child(2){ border-left:1px solid var(--line); }
+    .stat:nth-child(4){ border-left:1px solid var(--line); }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .article{ grid-template-columns:1fr; gap:10px; }
+  }
+  @media (max-width: 520px){
+    .wrap{ padding:0 20px; }
+    section{ padding:80px 0; }
+    .method-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr; }
+    .stat{ border-left:none !important; }
+    .footer-grid{ grid-template-columns:1fr; gap:28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Vértice<span class="mark">·</span>Abogados</a>
+    <nav class="nav-links">
+      <a href="#areas">Áreas</a>
+      <a href="#metodo">Método</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="nav-cta">Agendar consulta</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Despacho jurídico multidisciplinario</span>
+        <h1>Un solo despacho. <em>Todas</em> las áreas del derecho que su empresa y su vida requieren.</h1>
+        <p class="hero-sub">Vértice Abogados reúne especialistas en distintas ramas del derecho bajo un mismo criterio: soluciones claras, plazos reales y comunicación directa con quien lleva su caso.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">Solicitar una consulta</a>
+          <a href="#areas" class="btn-ghost">Ver áreas de práctica</a>
+        </div>
+      </div>
+      <div class="hero-index">
+        <p><span class="num">01</span> — Un punto de contacto, sin importar cuántas áreas del derecho involucre su asunto.</p>
+        <p><span class="num">02</span> — Equipo con experiencia comprobable en litigio y asesoría preventiva.</p>
+        <p><span class="num">03</span> — Honorarios claros, definidos desde la primera reunión.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>Corporativo &amp; mercantil</span>
+      <span>Civil &amp; familiar</span>
+      <span>Laboral</span>
+      <span>Penal</span>
+      <span>Fiscal</span>
+      <span>Inmobiliario</span>
+    </div>
+  </div>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Áreas de práctica</h2>
+        <p>Cada asunto se asigna a quien realmente domina esa materia, no a quien tiene disponibilidad.</p>
+      </div>
+      <div class="articles">
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Corporativo &amp; mercantil</h3>
+          <p>Constitución de sociedades, contratos, fusiones y adquisiciones, cumplimiento normativo y gobierno corporativo.</p>
+        </div>
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Civil &amp; familiar</h3>
+          <p>Divorcios, sucesiones, arrendamientos, controversias contractuales y asuntos patrimoniales.</p>
+        </div>
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Laboral</h3>
+          <p>Defensa patronal y de trabajadores, despidos, negociación colectiva y auditorías de cumplimiento.</p>
+        </div>
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Penal</h3>
+          <p>Defensa en proceso acusatorio, delitos patrimoniales y acompañamiento desde la etapa de investigación.</p>
+        </div>
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Fiscal</h3>
+          <p>Defensa ante auditorías, litigio fiscal y planeación para personas físicas y morales.</p>
+        </div>
+        <div class="article reveal">
+          <div class="article-num"></div>
+          <h3>Inmobiliario</h3>
+          <p>Compraventa, fideicomisos, régimen de propiedad en condominio y regularización de inmuebles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="metodo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Cómo trabajamos su caso</h2>
+        <p>Un proceso corto, pensado para que usted siempre sepa en qué etapa está.</p>
+      </div>
+      <div class="method-grid reveal">
+        <div class="method-step">
+          <span class="eyebrow">Paso 1</span>
+          <h3>Diagnóstico</h3>
+          <p>Revisamos su asunto sin costo y le decimos, en una sesión, si hay viabilidad y qué opciones tiene.</p>
+        </div>
+        <div class="method-step">
+          <span class="eyebrow">Paso 2</span>
+          <h3>Estrategia</h3>
+          <p>Definimos una ruta de acción con plazos y honorarios cerrados antes de iniciar cualquier gestión.</p>
+        </div>
+        <div class="method-step">
+          <span class="eyebrow">Paso 3</span>
+          <h3>Ejecución</h3>
+          <p>El abogado a cargo le da seguimiento directo; usted nunca depende de un intermediario.</p>
+        </div>
+        <div class="method-step">
+          <span class="eyebrow">Paso 4</span>
+          <h3>Resolución</h3>
+          <p>Cerramos el asunto con un informe claro de lo resuelto y las recomendaciones para prevenir futuros conflictos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Equipo</h2>
+        <p>Socios responsables directamente de cada área de práctica.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="avatar">MR</div>
+          <h3>Mariana Reyes</h3>
+          <div class="role">Socia · Corporativo &amp; Fiscal</div>
+          <p>18 años asesorando empresas familiares y grupos en expansión regional.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">JC</div>
+          <h3>Javier Contreras</h3>
+          <div class="role">Socio · Penal &amp; Litigio</div>
+          <p>Especialista en proceso acusatorio con más de 200 audiencias desahogadas.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar">LP</div>
+          <h3>Lucía Padrón</h3>
+          <div class="role">Socia · Civil &amp; Familiar</div>
+          <p>Enfoque en resolución rápida de controversias y mediación patrimonial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats reveal">
+    <div class="wrap" style="display:contents;">
+      <div class="stat"><div class="n">+<em>20</em></div><div class="l">Años de operación</div></div>
+      <div class="stat"><div class="n"><em>6</em></div><div class="l">Áreas de práctica</div></div>
+      <div class="stat"><div class="n">+<em>400</em></div><div class="l">Casos resueltos</div></div>
+      <div class="stat"><div class="n"><em>1</em></div><div class="l">Punto de contacto por caso</div></div>
+    </div>
+  </div>
+
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <span class="eyebrow">Primera consulta sin costo</span>
+      <h2>Cuéntenos su caso y le decimos <em>en qué pie</em> está parado.</h2>
+      <div class="cta-actions">
+        <a href="mailto:contacto@verticeabogados.mx" class="btn-primary">contacto@verticeabogados.mx</a>
+        <a href="tel:+525500000000" class="btn-ghost">+52 55 0000 0000</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="font-size:18px;">Vértice<span class="mark">·</span>Abogados</div>
+        <p style="margin-top:16px; max-width:260px;">Despacho jurídico multidisciplinario. Ciudad de México.</p>
+      </div>
+      <div>
+        <h4>Áreas</h4>
+        <ul>
+          <li><a href="#areas">Corporativo</a></li>
+          <li><a href="#areas">Civil &amp; familiar</a></li>
+          <li><a href="#areas">Laboral</a></li>
+          <li><a href="#areas">Penal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Despacho</h4>
+        <ul>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:contacto@verticeabogados.mx">contacto@verticeabogados.mx</a></li>
+          <li><a href="tel:+525500000000">+52 55 0000 0000</a></li>
+          <li>Ciudad de México, MX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vértice Abogados. Todos los derechos reservados.</span>
+      <span>Aviso de privacidad · Términos de uso</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
